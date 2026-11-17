@@ -200,20 +200,20 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 9,FINAL,Monday Night Football,November 9th,BUF,23.0,MIN,6.0
 2026,WEEK 9,BYE,,,PIT,,,
 2026,WEEK 9,BYE,,,TEN,,,
-2026,WEEK 10,TBD,Thursday Night Football,November 12th,WAS,,NYG,
-2026,WEEK 10,TBD,Sunday,November 15th,NE,,DET,
-2026,WEEK 10,TBD,Sunday,November 15th,KC,,ATL,
-2026,WEEK 10,TBD,Sunday,November 15th,HOU,,CLE,
-2026,WEEK 10,TBD,Sunday,November 15th,MIN,,GB,
-2026,WEEK 10,TBD,Sunday,November 15th,MIA,,IND,
-2026,WEEK 10,TBD,Sunday,November 15th,CAR,,NO,
-2026,WEEK 10,TBD,Sunday,November 15th,BUF,,NYJ,
-2026,WEEK 10,TBD,Sunday,November 15th,JAX,,TEN,
-2026,WEEK 10,TBD,Sunday,November 15th,LAR,,AZ,
-2026,WEEK 10,TBD,Sunday,November 15th,SEA,,LV,
-2026,WEEK 10,TBD,Sunday,November 15th,SF,,DAL,
-2026,WEEK 10,TBD,Sunday Night Football,November 15th,PIT,,CIN,
-2026,WEEK 10,TBD,Monday Night Football,November 16th,LAC,,BAL,
+2026,WEEK 10,FINAL,Thursday Night Football,November 12th,WAS,24.0,NYG,21.0
+2026,WEEK 10,FINAL,Sunday,November 15th,NE,10.0,DET,35.0
+2026,WEEK 10,FINAL,Sunday,November 15th,KC,35.0,ATL,13.0
+2026,WEEK 10,FINAL,Sunday,November 15th,HOU,24.0,CLE,27.0
+2026,WEEK 10,FINAL,Sunday,November 15th,MIN,30.0,GB,10.0
+2026,WEEK 10,FINAL,Sunday,November 15th,MIA,22.0,IND,24.0
+2026,WEEK 10,FINAL,Sunday,November 15th,CAR,20.0,NO,17.0
+2026,WEEK 10,FINAL,Sunday,November 15th,BUF,31.0,NYJ,12.0
+2026,WEEK 10,FINAL,Sunday,November 15th,JAX,40.0,TEN,23.0
+2026,WEEK 10,FINAL,Sunday,November 15th,LAR,34.0,AZ,6.0
+2026,WEEK 10,FINAL,Sunday,November 15th,SEA,21.0,LV,13.0
+2026,WEEK 10,FINAL,Sunday,November 15th,SF,46.0,DAL,40.0
+2026,WEEK 10,FINAL,Sunday Night Football,November 15th,PIT,18.0,CIN,38.0
+2026,WEEK 10,FINAL,Monday Night Football,November 16th,LAC,23.0,BAL,20.0
 2026,WEEK 10,BYE,,,CHI,,,
 2026,WEEK 10,BYE,,,DEN,,,
 2026,WEEK 10,BYE,,,PHI,,,
@@ -243,15 +243,15 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 12,TBD,Thursday,November 26th,KC,,BUF,
 2026,WEEK 12,TBD,Friday,November 27th,DEN,,PIT,
 2026,WEEK 12,TBD,Sunday,November 29th,NO,,CIN,
-2026,WEEK 12,TBD,Sunday,November 29th,LV,,CLE,
 2026,WEEK 12,TBD,Sunday,November 29th,BAL,,HOU,
 2026,WEEK 12,TBD,Sunday,November 29th,NYG,,IND,
 2026,WEEK 12,TBD,Sunday,November 29th,NYJ,,MIA,
 2026,WEEK 12,TBD,Sunday,November 29th,ATL,,MIN,
 2026,WEEK 12,TBD,Sunday,November 29th,TEN,,JAX,
+2026,WEEK 12,TBD,Sunday,November 29th,NE,,LAC,
 2026,WEEK 12,TBD,Sunday,November 29th,WAS,,AZ,
 2026,WEEK 12,TBD,Sunday,November 29th,SEA,,SF,
-2026,WEEK 12,TBD,Sunday Night Football,November 29th,NE,,LAC,
+2026,WEEK 12,TBD,Sunday Night Football,November 29th,LV,,CLE,
 2026,WEEK 12,TBD,Monday Night Football,November 30th,CAR,,TB,
 2026,WEEK 13,TBD,Thursday Night Football,December 3rd,KC,,LAR,
 2026,WEEK 13,TBD,Sunday,December 6th,DET,,ATL,
