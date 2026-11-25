@@ -94,11 +94,13 @@ class NflScraper:
         # Select week
         # - Searches through available weeks within season and opens chosen week page
         # carousel_week_select = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div/nav/ul")))
-        carousel_week_select = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div/nav/ul"))) # Updated 08/07/2026
+        # carousel_week_select = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div/nav/ul"))) # Updated 08/07/2026
+        carousel_week_select = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[not(@hidden)]/main/div/div/div/section/div/nav/ul"))) # Updated 08/07/2026
         # Waits for carousel elements (week elements) to render in site before grabbing them
         week_options = wait.until( lambda driver: carousel_week_select.find_elements(By.TAG_NAME, 'li') )
         for week in week_options:
-          week_option = wait.until(child_element_to_be_present(week, (By.XPATH, "./div/a/dl/dd[1]"))).text
+          # week_option = wait.until(child_element_to_be_present(week, (By.XPATH, "./div/a/dl/dd[1]"))).text
+          week_option = wait.until(child_element_to_be_present(week, (By.XPATH, "./div/a/div/strong"))).text
           if week_option == chosen_week:
             chosen_week_url_webelement = wait.until(child_element_to_be_present(week, (By.XPATH, "./div/a")))
             chosen_week_url = chosen_week_url_webelement.get_attribute("href")
@@ -109,7 +111,8 @@ class NflScraper:
         week_check = wait.until(
           # EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[2]/div[2]/div"))
           # EC.presence_of_element_located((By.XPATH, "/html/body/div/main/div[2]/div/div/section/div[3]/div/div/span")) # update 01/15/2026
-          EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[3]/div/div/span")) # update 08/07/2026
+          # EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[3]/div/div/span")) # update 08/07/2026
+          EC.presence_of_element_located((By.XPATH, "/html/body/div[not(@hidden)]/main/div/div/div/section/div[3]/div/div/span")) # update 08/07/2026
         )
 
         print(week_check.text)
@@ -119,7 +122,8 @@ class NflScraper:
           # After the correct page has been selected (for a fact), this next step is to make sure the DOM renders completely before moving on.
           # wait.until(EC.presence_of_element_located((By.XPATH, "html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div/div[1]/ul[1]/li[1]")))
           # wait.until(EC.presence_of_element_located((By.XPATH, "html/body/div/main/div[2]/div/div/section/div[2]/div/div/div/div/div[1]/ul[1]/li[1]"))) # update 01/15/2026
-          wait.until(EC.presence_of_element_located((By.XPATH, "html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div[1]/ul[1]/li[1]"))) # update 08/07/2026
+          # wait.until(EC.presence_of_element_located((By.XPATH, "html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div[1]/ul[1]/li[1]"))) # update 08/07/2026 <---- FIX THIS.
+          wait.until(EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div/div/div/div[1]/ul[1]/li[1]"))) # update 08/07/2026 <---- FIX THIS.
           return
         else:
           return self.select_year_and_week(chosen_year, chosen_week, max_attempts - 1)
@@ -156,7 +160,7 @@ class NflScraper:
     - Not all options in 'season' dropdown is actually avaiable
     - 'Weeks' dropdown is different for almost every season
   """
-  def display_seasons_and_weeks(self, max_attempts = 5):
+  def display_seasons_and_weeks(self, max_attempts = 5): # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     # Check to make sure driver is on nfl scores page.
     if(self.driver.current_url != "https://www.nfl.com/scores/"):
@@ -178,10 +182,12 @@ class NflScraper:
         # Identifying available weeks in season
         # weeks_parent_webelement = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div/nav/ul")))
         # weeks_parent_webelement = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div/main/div[2]/div/div/section/div/nav/ul"))) # Updated 02/19/2026
-        weeks_parent_webelement = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div/nav/ul"))) # Updated 08/07/2026
+        # weeks_parent_webelement = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div/nav/ul"))) # Updated 08/07/2026
+        weeks_parent_webelement = wait.until(EC.presence_of_element_located((By.XPATH, "/html/body/div[not(@hidden)]/main/div/div/div/section/div/nav/ul"))) # Updated 08/07/2026
         available_week_webelements = weeks_parent_webelement.find_elements(By.TAG_NAME, 'li')
         available_weeks_in_season = [
-          wait.until(child_element_to_be_present(week, (By.XPATH, "./div/a/dl/dd[1]"))).text 
+          # wait.until(child_element_to_be_present(week, (By.XPATH, "./div/a/dl/dd[1]"))).text 
+          wait.until(child_element_to_be_present(week, (By.XPATH, "./div/a/div/strong"))).text 
           for week in available_week_webelements
           ]
         season_and_weeks = [season, available_weeks_in_season]
@@ -219,7 +225,7 @@ class NflScraper:
   RETURN:
     - All webelements for games in specified week and season
   """
-  def get_game_week_webelements(self, chosen_year, chosen_week, max_attempts=5):
+  def get_game_week_webelements(self, chosen_year, chosen_week, max_attempts=5): # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     self.select_year_and_week(chosen_year, chosen_week)
 
@@ -229,7 +235,8 @@ class NflScraper:
     parent_webelement_games = wait.until(
       # EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div"))
       # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div[2]/div/div/section/div[2]/div/div/div/div")) # Updated 1/15/2026
-      EC.presence_of_element_located((By.XPATH, "html/body/div/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
+      # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
+      EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
     )
 
     # This block of code doubles as:

@@ -6050,19 +6050,19 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 10,BYE,,,DEN,,,
 2026,WEEK 10,BYE,,,PHI,,,
 2026,WEEK 10,BYE,,,TB,,,
-2026,WEEK 11,TBD,Thursday Night Football,November 19th,IND,,HOU,
-2026,WEEK 11,TBD,Sunday,November 22nd,MIA,,BUF,
-2026,WEEK 11,TBD,Sunday,November 22nd,BAL,,CAR,
-2026,WEEK 11,TBD,Sunday,November 22nd,NO,,CHI,
-2026,WEEK 11,TBD,Sunday,November 22nd,TEN,,DAL,
-2026,WEEK 11,TBD,Sunday,November 22nd,TB,,DET,
-2026,WEEK 11,TBD,Sunday,November 22nd,AZ,,KC,
-2026,WEEK 11,TBD,Sunday,November 22nd,PIT,,PHI,
-2026,WEEK 11,TBD,Sunday,November 22nd,NYJ,,LAC,
-2026,WEEK 11,TBD,Sunday,November 22nd,JAX,,NYG,
-2026,WEEK 11,TBD,Sunday,November 22nd,LV,,DEN,
-2026,WEEK 11,TBD,Sunday,November 22nd,MIN,,SF,
-2026,WEEK 11,TBD,Monday Night Football,November 23rd,CIN,,WAS,
+2026,WEEK 11,FINAL,Thursday Night Football,November 19th,IND,3.0,HOU,26.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,MIA,9.0,BUF,26.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,BAL,33.0,CAR,35.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,NO,13.0,CHI,21.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,TEN,30.0,DAL,51.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,TB,21.0,DET,31.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,AZ,7.0,KC,34.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,PIT,16.0,PHI,19.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,NYJ,27.0,LAC,24.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,JAX,18.0,NYG,23.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,LV,24.0,DEN,38.0
+2026,WEEK 11,FINAL,Sunday,November 22nd,MIN,10.0,SF,35.0
+2026,WEEK 11,FINAL,Monday Night Football,November 23rd,CIN,20.0,WAS,22.0
 2026,WEEK 11,BYE,,,ATL,,,
 2026,WEEK 11,BYE,,,CLE,,,
 2026,WEEK 11,BYE,,,GB,,,
@@ -6072,8 +6072,8 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 12,TBD,Wednesday,November 25th,GB,,LAR,
 2026,WEEK 12,TBD,Thursday,November 26th,CHI,,DET,
 2026,WEEK 12,TBD,Thursday,November 26th,PHI,,DAL,
-2026,WEEK 12,TBD,Thursday,November 26th,KC,,BUF,
-2026,WEEK 12,TBD,Friday,November 27th,DEN,,PIT,
+2026,WEEK 12,TBD,Sunday Night Football,November 26th,KC,,BUF,
+2026,WEEK 12,TBD,Thursday Night Football,November 27th,DEN,,PIT,
 2026,WEEK 12,TBD,Sunday,November 29th,NO,,CIN,
 2026,WEEK 12,TBD,Sunday,November 29th,BAL,,HOU,
 2026,WEEK 12,TBD,Sunday,November 29th,NYG,,IND,
