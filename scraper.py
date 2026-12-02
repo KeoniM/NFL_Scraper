@@ -236,8 +236,10 @@ class NflScraper:
       # EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div"))
       # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div[2]/div/div/section/div[2]/div/div/div/div")) # Updated 1/15/2026
       # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
-      EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
+      # EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
+      EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div[1]/div/div")) # Updated 12/01/2026
     )
+    self.driver.execute_script("arguments[0].style.border='3px solid red'", parent_webelement_games)
 
     # This block of code doubles as:
     # 1. Grabbing all webelements that contain game data
