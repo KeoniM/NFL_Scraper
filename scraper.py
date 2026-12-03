@@ -231,6 +231,14 @@ class NflScraper:
 
     wait = WebDriverWait(self.driver, 5)
 
+    # I might have to create a custom condition for this.
+    # - The issue that I am running into is that I am grabbing the parent webelement too quickly, giving me the wrong element.
+    #   - When I get to the exception, it will run this method over again but the same outcome is likely to happen because
+    #     it will again grab the parent webelement too quickly and I will end up with the wrong element again.
+    #   - I will know that I have the correct webelement when the same number of './div' elements appear I think?
+    #     - I want to combine finding this parent webelement and having a check to see if all the child elements under this parent webelement
+    #       are the correct number of child elements present.
+
     # Parent webelement that has all game outcomes (Scores/Byes/Upcoming)
     parent_webelement_games = wait.until(
       # EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div"))
@@ -239,7 +247,7 @@ class NflScraper:
       # EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
       EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div[1]/div/div")) # Updated 12/01/2026
     )
-    self.driver.execute_script("arguments[0].style.border='3px solid red'", parent_webelement_games)
+    # self.driver.execute_script("arguments[0].style.border='3px solid red'", parent_webelement_games)
 
     # This block of code doubles as:
     # 1. Grabbing all webelements that contain game data
