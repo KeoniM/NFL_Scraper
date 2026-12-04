@@ -210,3 +210,74 @@ class one_or_the_other_child(object):
                 return [self.parent_webelement.find_element(*self.locator2), 2]
             except:
                 return False
+
+
+"""
+PURPOSE
+    - Locating a parent webelement and it's child webelements
+INPUT PARAMETERS:
+     parent_locator -  tuple  - How to find an element on a webpage. typically formatted
+                                       as (By.'locator strategy', 'identifier').
+      child_locator -  tuple  - How to find an element on a webpage. typically formatted
+                                       as (By.'locator strategy', 'identifier').
+       min_elements - integer - Used as a check to make sure that this parent element has 
+                                child webelements.
+    required_checks - integer - Number of times the length of child elements under the parent
+                                are checked in a row to ensure that all are accounted for
+RETURN:
+    - All child webelements of the parent webelement
+NOTE:
+    - An issue that I have been running into is that the scraper will grab webelements that
+      are currently displaying in the DOM, but that does not necessarily  mean that all of 
+      the webelements are displaying at that time. This is the method that I came up with 
+      to combat that issue.
+"""
+
+class stable_child_elements_present:
+
+    def __init__(self, parent_locator, child_locator, min_elements=1, required_checks=5):
+
+        self.parent_locator = parent_locator
+        self.child_locator = child_locator
+        self.min_elements = min_elements
+        self.required_checks = required_checks
+
+        self.previous_count = None
+        self.consecutive_checks = 0
+
+    def __call__(self, driver):
+
+        try:
+            # Locate the parent WebElement
+            parent = driver.find_element(*self.parent_locator)
+
+            # Locate the parent's child WebElements
+            children = parent.find_elements(*self.child_locator)
+
+            current_count = len(children)
+
+            # Ensure the minimum number of children exists
+            if current_count < self.min_elements:
+                self.reset()
+                return False
+
+            # Check whether the number of children has changed
+            if current_count == self.previous_count:
+                self.consecutive_checks += 1
+            else:
+                self.previous_count = current_count
+                self.consecutive_checks = 1
+
+            # Return children once their count has stabilized
+            if self.consecutive_checks >= self.required_checks:
+                return children
+
+            return False
+
+        except (NoSuchElementException, StaleElementReferenceException):
+            self.reset()
+            return False
+
+    def reset(self):
+        self.previous_count = None
+        self.consecutive_checks = 0

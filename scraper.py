@@ -19,6 +19,7 @@ from custom_conditions import child_element_to_be_present
 from custom_conditions import enough_child_elements_present
 from custom_conditions import get_dropdown_options
 from custom_conditions import one_or_the_other_child
+from custom_conditions import stable_child_elements_present
 
 # exceptions
 from selenium.common.exceptions import StaleElementReferenceException
@@ -213,7 +214,86 @@ class NflScraper:
   ###########################################################################################################################
 
 
-  # Version 2 (updated 11/25/2025)
+  # # Version 2 (updated 11/25/2025)
+  # """
+  # PURPOSE:
+  #   - Get all game webelements in a specified week and season.
+  #     - Not meant to be called but to be used as a helper method for 'get_parsed_game_week_webelements()'
+  # INPUT PARAMETERS:
+  #    chosen_year - string - user chooses a season which happens to be all in years
+  #    chosen_week - string - user chooses a week within a given season
+  #   max_attempts -  int   - number of errors allowed when finding webelements
+  # RETURN:
+  #   - All webelements for games in specified week and season
+  # """
+  # def get_game_week_webelements(self, chosen_year, chosen_week, max_attempts=5): # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+  #   self.select_year_and_week(chosen_year, chosen_week)
+
+  #   wait = WebDriverWait(self.driver, 5)
+
+  #   # I might have to create a custom condition for this.
+  #   # - The issue that I am running into is that I am grabbing the parent webelement too quickly, giving me the wrong element.
+  #   #   - When I get to the exception, it will run this method over again but the same outcome is likely to happen because
+  #   #     it will again grab the parent webelement too quickly and I will end up with the wrong element again.
+  #   #   - I will know that I have the correct webelement when the same number of './div' elements appear I think?
+  #   #     - I want to combine finding this parent webelement and having a check to see if all the child elements under this parent webelement
+  #   #       are the correct number of child elements present.
+
+  #   # Parent webelement that has all game outcomes (Scores/Byes/Upcoming)
+  #   parent_webelement_games = wait.until(
+  #     # EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div"))
+  #     # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div[2]/div/div/section/div[2]/div/div/div/div")) # Updated 1/15/2026
+  #     # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
+  #     # EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
+  #     EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div[1]/div/div")) # Updated 12/01/2026
+  #   )
+  #   # self.driver.execute_script("arguments[0].style.border='3px solid red'", parent_webelement_games)
+
+  #   # This block of code doubles as:
+  #   # 1. Grabbing all webelements that contain game data
+  #   # 2. A measure to ensure that all games (webelements) were captured
+  #   # NOTE: an issue that I have been running into is that the scraper will grab all webelements that 
+  #   #       are currently displaying in the DOM, but that does not necessarily mean that all of the
+  #   #       webelements are displaying at that time. This is the method that I came up with to combat 
+  #   #       that issue.
+  #   try:
+  #       # If same number of webelements are grabbed 5 times in a row, then that is likely the amount of game webelements available for that week
+  #       total = 0
+  #       array = [np.nan]
+  #       while( total % array[0] != 0 ):
+  #         total = 0
+  #         array = []
+  #         for i in range(0,5,1):
+  #           # Games are separated into different sections based on the date of when the game took place or if the team is on bye.
+  #           # - Each grouping of games are within div tags
+  #           grouped_games_elements = wait.until(enough_child_elements_present(parent_webelement_games, (By.XPATH, './div'), 1))
+  #           total += len(grouped_games_elements)
+  #           array.append(len(grouped_games_elements))
+  #       # Final Answer (A list that has all game webelements)
+  #       checked_group_game_elements = grouped_games_elements
+  #   except TimeoutException:
+  #       if (max_attempts > 0):
+  #         print("SEARCHING, attempting {} more times (get game week data)".format(max_attempts))
+  #         return self.get_game_week_webelements(chosen_year, chosen_week, max_attempts - 1)
+  #       else:
+  #           return print("Unable to get game week data.")
+        
+  #   # Taking out adds
+  #   clean_grouped_game_elements = []
+  #   for grouped_game_day in checked_group_game_elements:
+  #     # tags that have attributes are adds. They are not webelements that have game data in them.
+  #     has_attributes = self.driver.execute_script("return arguments[0].attributes.length > 0;", grouped_game_day)
+  #     if has_attributes:
+  #       continue
+  #     else:
+  #       self.driver.execute_script("arguments[0].style.border='3px solid blue'", grouped_game_day)
+  #       clean_grouped_game_elements.append(grouped_game_day)
+
+  #   return clean_grouped_game_elements
+
+
+  # Version 3 (updated 12/03/2026)
   """
   PURPOSE:
     - Get all game webelements in a specified week and season.
@@ -225,52 +305,33 @@ class NflScraper:
   RETURN:
     - All webelements for games in specified week and season
   """
-  def get_game_week_webelements(self, chosen_year, chosen_week, max_attempts=5): # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  def get_game_week_webelements(self, chosen_year, chosen_week, max_attempts=5):
 
     self.select_year_and_week(chosen_year, chosen_week)
 
-    wait = WebDriverWait(self.driver, 5)
+    # wait = WebDriverWait(self.driver, 5)
+    wait = WebDriverWait(self.driver, 15, poll_frequency=0.5)
 
-    # I might have to create a custom condition for this.
-    # - The issue that I am running into is that I am grabbing the parent webelement too quickly, giving me the wrong element.
-    #   - When I get to the exception, it will run this method over again but the same outcome is likely to happen because
-    #     it will again grab the parent webelement too quickly and I will end up with the wrong element again.
-    #   - I will know that I have the correct webelement when the same number of './div' elements appear I think?
-    #     - I want to combine finding this parent webelement and having a check to see if all the child elements under this parent webelement
-    #       are the correct number of child elements present.
-
-    # Parent webelement that has all game outcomes (Scores/Byes/Upcoming)
-    parent_webelement_games = wait.until(
-      # EC.presence_of_element_located((By.XPATH, "/html/body/div[2]/main/div/div/div/section/div[2]/div/div/div/div/div"))
-      # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div[2]/div/div/section/div[2]/div/div/div/div")) # Updated 1/15/2026
-      # EC.presence_of_element_located((By.XPATH, "html/body/div/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
-      # EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div/div/div")) # Updated 8/07/2026
-      EC.presence_of_element_located((By.XPATH, "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div[1]/div/div")) # Updated 12/01/2026
+    # Parent WebElement locator
+    parent_locator = (
+      By.XPATH,
+      "html/body/div[not(@hidden)]/main/div/div/div/section/div[2]/div/div[1]/div/div"
     )
-    # self.driver.execute_script("arguments[0].style.border='3px solid red'", parent_webelement_games)
 
-    # This block of code doubles as:
-    # 1. Grabbing all webelements that contain game data
-    # 2. A measure to ensure that all games (webelements) were captured
-    # NOTE: an issue that I have been running into is that the scraper will grab all webelements that 
-    #       are currently displaying in the DOM, but that does not necessarily mean that all of the
-    #       webelements are displaying at that time. This is the method that I came up with to combat 
-    #       that issue.
+    # Child WebElement locator
+    child_locator = (By.XPATH, "./div")
+
     try:
-        # If same number of webelements are grabbed 5 times in a row, then that is likely the amount of game webelements available for that week
-        total = 0
-        array = [np.nan]
-        while( total % array[0] != 0 ):
-          total = 0
-          array = []
-          for i in range(0,5,1):
-            # Games are separated into different sections based on the date of when the game took place or if the team is on bye.
-            # - Each grouping of games are within div tags
-            grouped_games_elements = wait.until(enough_child_elements_present(parent_webelement_games, (By.XPATH, './div'), 1))
-            total += len(grouped_games_elements)
-            array.append(len(grouped_games_elements))
         # Final Answer (A list that has all game webelements)
-        checked_group_game_elements = grouped_games_elements
+        checked_group_game_elements = wait.until(
+          stable_child_elements_present(
+            parent_locator,
+            child_locator,
+            min_elements=1,
+            required_checks=5
+          )
+        )
+
     except TimeoutException:
         if (max_attempts > 0):
           print("SEARCHING, attempting {} more times (get game week data)".format(max_attempts))
@@ -290,6 +351,7 @@ class NflScraper:
         clean_grouped_game_elements.append(grouped_game_day)
 
     return clean_grouped_game_elements
+
 
 
   #############################################################################
