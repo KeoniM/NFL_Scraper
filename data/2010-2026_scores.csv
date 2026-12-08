@@ -6085,20 +6085,20 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 12,FINAL,Sunday,November 29th,SEA,17.0,SF,20.0
 2026,WEEK 12,FINAL,Sunday Night Football,November 29th,LV,16.0,CLE,13.0
 2026,WEEK 12,FINAL,Monday Night Football,November 30th,CAR,38.0,TB,20.0
-2026,WEEK 13,TBD,Thursday Night Football,December 3rd,KC,,LAR,
-2026,WEEK 13,TBD,Sunday,December 6th,DET,,ATL,
-2026,WEEK 13,TBD,Sunday,December 6th,JAX,,CHI,
-2026,WEEK 13,TBD,Sunday,December 6th,CIN,,CLE,
-2026,WEEK 13,TBD,Sunday,December 6th,GB,,NO,
-2026,WEEK 13,TBD,Sunday,December 6th,SF,,NYG,
-2026,WEEK 13,TBD,Sunday,December 6th,LAC,,TB,
-2026,WEEK 13,TBD,Sunday,December 6th,WAS,,TEN,
-2026,WEEK 13,TBD,Sunday,December 6th,PHI,,AZ,
-2026,WEEK 13,TBD,Sunday,December 6th,MIA,,DEN,
-2026,WEEK 13,TBD,Sunday,December 6th,CAR,,MIN,
-2026,WEEK 13,TBD,Sunday,December 6th,BUF,,NE,
-2026,WEEK 13,TBD,Sunday Night Football,December 6th,HOU,,PIT,
-2026,WEEK 13,TBD,Monday Night Football,December 7th,DAL,,SEA,
+2026,WEEK 13,FINAL,Thursday Night Football,December 3rd,KC,17.0,LAR,10.0
+2026,WEEK 13,FINAL,Sunday,December 6th,DET,20.0,ATL,12.0
+2026,WEEK 13,FINAL,Sunday,December 6th,JAX,9.0,CHI,27.0
+2026,WEEK 13,FINAL,Sunday,December 6th,CIN,10.0,CLE,27.0
+2026,WEEK 13,FINAL,Sunday,December 6th,GB,33.0,NO,20.0
+2026,WEEK 13,FINAL,Sunday,December 6th,SF,33.0,NYG,23.0
+2026,WEEK 13,FINAL,Sunday,December 6th,LAC,12.0,TB,20.0
+2026,WEEK 13,FINAL,Sunday,December 6th,WAS,20.0,TEN,27.0
+2026,WEEK 13,FINAL,Sunday,December 6th,PHI,38.0,AZ,39.0
+2026,WEEK 13,FINAL,Sunday,December 6th,MIA,10.0,DEN,41.0
+2026,WEEK 13,FINAL,Sunday,December 6th,CAR,17.0,MIN,30.0
+2026,WEEK 13,FINAL,Sunday,December 6th,BUF,24.0,NE,26.0
+2026,WEEK 13,FINAL,Sunday Night Football,December 6th,HOU,10.0,PIT,13.0
+2026,WEEK 13,FINAL,Monday Night Football,December 7th,DAL,10.0,SEA,36.0
 2026,WEEK 13,BYE,,,BAL,,,
 2026,WEEK 13,BYE,,,IND,,,
 2026,WEEK 13,BYE,,,LV,,,
