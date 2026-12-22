@@ -6072,8 +6072,8 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 12,FINAL,Wednesday,November 25th,GB,13.0,LAR,26.0
 2026,WEEK 12,FINAL,Thursday,November 26th,CHI,39.0,DET,35.0
 2026,WEEK 12,FINAL,Thursday,November 26th,PHI,39.0,DAL,38.0
-2026,WEEK 12,FINAL,Sunday Night Football,November 26th,KC,10.0,BUF,13.0
-2026,WEEK 12,FINAL,Thursday Night Football,November 27th,DEN,5.0,PIT,27.0
+2026,WEEK 12,FINAL,Thursday,November 26th,KC,10.0,BUF,13.0
+2026,WEEK 12,FINAL,Friday,November 27th,DEN,5.0,PIT,27.0
 2026,WEEK 12,FINAL,Sunday,November 29th,NO,9.0,CIN,19.0
 2026,WEEK 12,FINAL,Sunday,November 29th,BAL,23.0,HOU,26.0
 2026,WEEK 12,FINAL,Sunday,November 29th,NYG,34.0,IND,30.0
@@ -6120,22 +6120,22 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 14,FINAL,Monday Night Football,December 14th,PIT,9.0,JAX,27.0
 2026,WEEK 14,BYE,,,AZ,,,
 2026,WEEK 14,BYE,,,DAL,,,
-2026,WEEK 15,TBD,Thursday Night Football,December 17th,SF,,LAC,
-2026,WEEK 15,TBD,Saturday,December 19th,SEA,,PHI,
-2026,WEEK 15,TBD,Saturday,December 19th,CHI,,BUF,
-2026,WEEK 15,TBD,Sunday,December 20th,CIN,,CAR,
-2026,WEEK 15,TBD,Sunday,December 20th,MIA,,GB,
-2026,WEEK 15,TBD,Sunday,December 20th,JAX,,HOU,
-2026,WEEK 15,TBD,Sunday,December 20th,CLE,,NYG,
-2026,WEEK 15,TBD,Sunday,December 20th,BAL,,PIT,
-2026,WEEK 15,TBD,Sunday,December 20th,NO,,TB,
-2026,WEEK 15,TBD,Sunday,December 20th,IND,,TEN,
-2026,WEEK 15,TBD,Sunday,December 20th,ATL,,WAS,
-2026,WEEK 15,TBD,Sunday,December 20th,NYJ,,AZ,
-2026,WEEK 15,TBD,Sunday,December 20th,DAL,,LAR,
-2026,WEEK 15,TBD,Sunday,December 20th,DEN,,LV,
-2026,WEEK 15,TBD,Sunday Night Football,December 20th,DET,,MIN,
-2026,WEEK 15,TBD,Monday Night Football,December 21st,NE,,KC,
+2026,WEEK 15,FINAL,Thursday Night Football,December 17th,SF,31.0,LAC,21.0
+2026,WEEK 15,FINAL,Saturday,December 19th,SEA,25.0,PHI,17.0
+2026,WEEK 15,FINAL,Saturday,December 19th,CHI,28.0,BUF,34.0
+2026,WEEK 15,FINAL,Sunday,December 20th,CIN,20.0,CAR,45.0
+2026,WEEK 15,FINAL,Sunday,December 20th,MIA,7.0,GB,28.0
+2026,WEEK 15,FINAL,Sunday,December 20th,JAX,16.0,HOU,10.0
+2026,WEEK 15,FINAL,Sunday,December 20th,CLE,13.0,NYG,21.0
+2026,WEEK 15,FINAL,Sunday,December 20th,BAL,13.0,PIT,13.0
+2026,WEEK 15,FINAL,Sunday,December 20th,NO,32.0,TB,20.0
+2026,WEEK 15,FINAL,Sunday,December 20th,IND,14.0,TEN,20.0
+2026,WEEK 15,FINAL,Sunday,December 20th,ATL,22.0,WAS,21.0
+2026,WEEK 15,FINAL,Sunday,December 20th,NYJ,35.0,AZ,14.0
+2026,WEEK 15,FINAL,Sunday,December 20th,DAL,23.0,LAR,30.0
+2026,WEEK 15,FINAL,Sunday,December 20th,DEN,31.0,LV,30.0
+2026,WEEK 15,FINAL,Sunday Night Football,December 20th,DET,27.0,MIN,24.0
+2026,WEEK 15,FINAL,Monday Night Football,December 21st,NE,23.0,KC,20.0
 2026,WEEK 16,TBD,Thursday Night Football,December 24th,HOU,,PHI,
 2026,WEEK 16,TBD,Friday,December 25th,GB,,CHI,
 2026,WEEK 16,TBD,Friday,December 25th,BUF,,DEN,
@@ -6153,6 +6153,9 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 16,TBD,Sunday Night Football,December 27th,JAX,,DAL,
 2026,WEEK 16,TBD,Monday Night Football,December 28th,NYG,,DET,
 2026,WEEK 17,TBD,Thursday Night Football,December 31st,BAL,,CIN,
+2026,WEEK 17,TBD,Saturday,January 2nd,WAS,,JAX,
+2026,WEEK 17,TBD,Saturday,January 2nd,KC,,LAC,
+2026,WEEK 17,TBD,Sunday,January 3rd,LAR,,TB,
 2026,WEEK 17,TBD,Sunday,January 3rd,NO,,ATL,
 2026,WEEK 17,TBD,Sunday,January 3rd,SEA,,CAR,
 2026,WEEK 17,TBD,Sunday,January 3rd,IND,,CLE,
@@ -6162,12 +6165,9 @@ Season,Week,GameStatus,GameSlot,GameDate,AwayTeam,AwayScore,HomeTeam,HomeScore
 2026,WEEK 17,TBD,Sunday,January 3rd,PIT,,TEN,
 2026,WEEK 17,TBD,Sunday,January 3rd,LV,,AZ,
 2026,WEEK 17,TBD,Sunday,January 3rd,DET,,CHI,
-2026,WEEK 17,TBD,Sunday Night Football,January 3rd,PHI,,SF,
+2026,WEEK 17,TBD,Sunday,January 3rd,PHI,,SF,
+2026,WEEK 17,TBD,Sunday,January 3rd,DEN,,NE,
 2026,WEEK 17,TBD,Monday Night Football,January 4th,HOU,,GB,
-2026,WEEK 17,TBD,TBD,TBD,WAS,,JAX,
-2026,WEEK 17,TBD,TBD,TBD,KC,,LAC,
-2026,WEEK 17,TBD,TBD,TBD,DEN,,NE,
-2026,WEEK 17,TBD,TBD,TBD,LAR,,TB,
 2026,WEEK 18,TBD,TBD,TBD,SF,,AZ,
 2026,WEEK 18,TBD,TBD,TBD,PIT,,BAL,
 2026,WEEK 18,TBD,TBD,TBD,NYJ,,BUF,
